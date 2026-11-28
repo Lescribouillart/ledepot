@@ -1,6 +1,6 @@
 ﻿const GOAL = 50;
     const STORAGE_KEY = "petite-tirelire-count";
-const KOFI_URL = "https://ko-fi.com/basill";
+const KOFI_URL = "https://ko-fi.com/basill_";
     const messages = [
       "Merci pour votre contribution !",
       "La tirelire est ravie !",
