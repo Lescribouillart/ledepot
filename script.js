@@ -10,16 +10,6 @@ const KOFI_SESSION_KEY = "petite-tirelire-kofi-opened";
     ];
 
     const piggy = document.getElementById("piggy");
-    const piggyZone = document.getElementById("piggyZone");
-    const depositBtn = document.getElementById("depositBtn");
-    const countEl = document.getElementById("count");
-    const messageEl = document.getElementById("message");
-    const progressFill = document.getElementById("progressFill");
-    const progressTrack = document.querySelector(".progress-track");
-    const progressText = document.getElementById("progressText");
-    const soundToggle = document.getElementById("soundToggle");
-    const celebrationBanner = document.getElementById("celebrationBanner");
-
     let count = Number(localStorage.getItem(STORAGE_KEY)) || 0;
     let soundEnabled = true;
     let rapidClicks = [];
@@ -47,22 +37,12 @@ const KOFI_SESSION_KEY = "petite-tirelire-kofi-opened";
     }
 
     function updateProgress() {
-      const inCurrentGoal = count % GOAL;
-      const progress = count > 0 && inCurrentGoal === 0 ? GOAL : inCurrentGoal;
-      const percentage = (progress / GOAL) * 100;
-
-      countEl.textContent = count;
-      progressFill.style.width = percentage + "%";
-      progressText.textContent = progress + " / " + GOAL;
-      progressTrack.setAttribute("aria-valuenow", progress);
+      // Les informations d'interface sont masquées, mais le compteur reste enregistré.
+      localStorage.setItem(STORAGE_KEY, String(count));
     }
 
     function randomMessage() {
-      const message = messages[Math.floor(Math.random() * messages.length)];
-      messageEl.textContent = message;
-      messageEl.classList.remove("pop");
-      void messageEl.offsetWidth;
-      messageEl.classList.add("pop");
+      return messages[Math.floor(Math.random() * messages.length)];
     }
 
     function playCoinSound() {
@@ -87,14 +67,13 @@ const KOFI_SESSION_KEY = "petite-tirelire-kofi-opened";
     }
 
     function animateCoin() {
-      const buttonRect = depositBtn.getBoundingClientRect();
       const pigRect = piggy.getBoundingClientRect();
       const coin = document.createElement("div");
       coin.className = "falling-coin";
       coin.textContent = "$";
 
-      const startX = buttonRect.left + buttonRect.width / 2 - 27;
-      const startY = buttonRect.top - 44;
+      const startX = pigRect.left + pigRect.width / 2 - 27;
+      const startY = pigRect.top - 60;
       coin.style.left = startX + "px";
       coin.style.top = startY + "px";
       coin.style.setProperty("--dx", (pigRect.left + pigRect.width * .61 - startX) + "px");
@@ -143,9 +122,6 @@ const KOFI_SESSION_KEY = "petite-tirelire-kofi-opened";
     function celebrate() {
       piggy.classList.remove("jump");
       piggy.classList.add("celebrate");
-      celebrationBanner.classList.remove("show");
-      void celebrationBanner.offsetWidth;
-      celebrationBanner.classList.add("show");
 
       const rect = piggy.getBoundingClientRect();
       createConfetti(rect.left + rect.width / 2, rect.top + rect.height * .55, 70);
@@ -157,14 +133,10 @@ const KOFI_SESSION_KEY = "petite-tirelire-kofi-opened";
 
     function handleDeposit(event) {
       if (isLikelyBot()) {
-        randomMessage();
-        messageEl.textContent = "Les dépôts sont réservés aux visiteurs humains.";
         return;
       }
 
       if (!humanActivityDetected || event?.isTrusted !== true) {
-        randomMessage();
-        messageEl.textContent = "Cliquez directement sur la tirelire pour déposer une pièce.";
         return;
       }
 
@@ -210,15 +182,7 @@ const KOFI_SESSION_KEY = "petite-tirelire-kofi-opened";
       humanActivityDetected = true;
     }, { once: true });
 
-    depositBtn.addEventListener("click", handleDeposit);
     piggy.addEventListener("click", handleDeposit);
-
-    soundToggle.addEventListener("click", () => {
-      soundEnabled = !soundEnabled;
-      soundToggle.textContent = soundEnabled ? "Son activé" : "Son désactivé";
-      soundToggle.setAttribute("aria-pressed", String(soundEnabled));
-      if (soundEnabled) playCoinSound();
-    });
 
     // Les pupilles suivent doucement le pointeur.
     document.addEventListener("pointermove", event => {

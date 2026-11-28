@@ -111,7 +111,7 @@
     .piggy-zone {
       position: relative;
       width: min(430px, 82vw);
-      height: clamp(300px, 42vw, 390px);
+      height: clamp(320px, 70vh, 620px);
       margin: 0 auto;
       display: grid;
       place-items: center;
@@ -131,8 +131,8 @@
 
     .piggy {
       position: relative;
-      width: 300px;
-      height: 330px;
+      width: min(360px, 78vw);
+      height: min(400px, 76vh);
       filter: drop-shadow(0 18px 15px rgba(155, 82, 116, .16));
       transform-origin: 50% 90%;
       cursor: pointer;
