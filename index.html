@@ -1,0 +1,54 @@
+﻿<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ma Petite Tirelire</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <section class="game" aria-label="Tirelire virtuelle">
+      <h1>Ma Petite Tirelire</h1>
+
+      <div class="coin-counter" aria-live="polite">
+        <span class="counter-coin">$</span>
+        <strong id="count">0</strong>
+        <span>pièces</span>
+      </div>
+
+      <p class="message" id="message">Prête à recevoir vos pièces !</p>
+
+      <div class="piggy-zone" id="piggyZone">
+        <div class="shadow"></div>
+        <div class="piggy" id="piggy" role="img" aria-label="Pot de miel tirelire">
+          <img src="images/potdemiel.png" alt="">
+        </div>
+      </div>
+
+      <div class="controls">
+        <button class="deposit-btn" id="depositBtn" type="button">
+          Déposer une pièce
+        </button>
+
+        <div class="progress-card">
+          <div class="progress-label">
+            <span>Remplissage</span>
+            <span id="progressText">0 / 50</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-label="Remplissage de la tirelire" aria-valuemin="0" aria-valuemax="50" aria-valuenow="0">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+
+        <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="true">
+          Son activé
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <div class="celebration-banner" id="celebrationBanner">Tirelire pleine — bravo !</div>
+  <script src="script.js"></script>
+</body>
+</html>
