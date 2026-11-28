@@ -1,5 +1,7 @@
 ﻿const GOAL = 50;
     const STORAGE_KEY = "petite-tirelire-count";
+const KOFI_URL = "https://ko-fi.com/basill_";
+const KOFI_SESSION_KEY = "petite-tirelire-kofi-opened";
     const messages = [
       "Merci pour votre contribution !",
       "La tirelire est ravie !",
@@ -22,6 +24,27 @@
     let soundEnabled = true;
     let rapidClicks = [];
     let audioContext;
+    let humanActivityDetected = false;
+
+    function isLikelyBot() {
+      const userAgent = navigator.userAgent || "";
+      const botPattern = /bot|crawl|spider|slurp|headless|lighthouse|google-inspectiontool/i;
+
+      return botPattern.test(userAgent) ||
+        navigator.webdriver === true ||
+        Boolean(window._phantom) ||
+        Boolean(window.callPhantom);
+    }
+
+    function openKofiForHumanVisitor() {
+      if (sessionStorage.getItem(KOFI_SESSION_KEY) === "true") return;
+
+      sessionStorage.setItem(KOFI_SESSION_KEY, "true");
+      const kofiWindow = window.open(KOFI_URL, "_blank", "noopener,noreferrer");
+
+      // Utilise la même page si le navigateur bloque les nouvelles fenêtres.
+      if (!kofiWindow) window.location.assign(KOFI_URL);
+    }
 
     function updateProgress() {
       const inCurrentGoal = count % GOAL;
@@ -132,13 +155,26 @@
       setTimeout(() => piggy.classList.remove("celebrate"), 2300);
     }
 
-    function handleDeposit() {
+    function handleDeposit(event) {
+      if (isLikelyBot()) {
+        randomMessage();
+        messageEl.textContent = "Les dépôts sont réservés aux visiteurs humains.";
+        return;
+      }
+
+      if (!humanActivityDetected || event?.isTrusted !== true) {
+        randomMessage();
+        messageEl.textContent = "Cliquez directement sur la tirelire pour déposer une pièce.";
+        return;
+      }
+
       count += 1;
       localStorage.setItem(STORAGE_KEY, String(count));
       updateProgress();
       randomMessage();
       animateCoin();
       playCoinSound();
+      openKofiForHumanVisitor();
 
       piggy.classList.remove("jump", "happy", "shake");
       void piggy.offsetWidth;
@@ -165,6 +201,14 @@
         celebrate();
       }
     }
+
+    document.addEventListener("pointerdown", () => {
+      humanActivityDetected = true;
+    }, { once: true });
+
+    document.addEventListener("keydown", () => {
+      humanActivityDetected = true;
+    }, { once: true });
 
     depositBtn.addEventListener("click", handleDeposit);
     piggy.addEventListener("click", handleDeposit);
