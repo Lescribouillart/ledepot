@@ -1,7 +1,6 @@
 ﻿const GOAL = 50;
     const STORAGE_KEY = "petite-tirelire-count";
-const KOFI_URL = "https://ko-fi.com/basill_";
-const KOFI_SESSION_KEY = "petite-tirelire-kofi-opened";
+const KOFI_URL = "https://ko-fi.com/basill";
     const messages = [
       "Merci pour votre contribution !",
       "La tirelire est ravie !",
@@ -27,13 +26,7 @@ const KOFI_SESSION_KEY = "petite-tirelire-kofi-opened";
     }
 
     function openKofiForHumanVisitor() {
-      if (sessionStorage.getItem(KOFI_SESSION_KEY) === "true") return;
-
-      sessionStorage.setItem(KOFI_SESSION_KEY, "true");
-      const kofiWindow = window.open(KOFI_URL, "_blank", "noopener,noreferrer");
-
-      // Utilise la même page si le navigateur bloque les nouvelles fenêtres.
-      if (!kofiWindow) window.location.assign(KOFI_URL);
+      window.location.assign(KOFI_URL);
     }
 
     function updateProgress() {
